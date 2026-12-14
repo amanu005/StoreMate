@@ -63,45 +63,45 @@ export default function SalesPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            {language === 'ta' ? 'விற்பனை மேலாண்மை' : 'Sales Management'}
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            {language === 'ta' ? 'விற்பனை மேலாண்மை' : 'Sales & Orders'}
           </h1>
-          <p className="text-sm text-slate-500 font-medium mt-0.5">
-            {language === 'ta' ? 'இன்றைய விற்பனை மற்றும் பில் விவரங்கள்' : 'Track daily revenue, item volume, and billing history'}
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            {language === 'ta' ? 'இன்றைய விற்பனை மற்றும் பில் விவரங்கள்' : 'Track daily revenue, item velocity, and billing history'}
           </p>
         </div>
 
         <Button
           onClick={() => setIsSaleModalOpen(true)}
-          leftIcon={<Plus className="w-5 h-5" />}
-          size="lg"
+          leftIcon={<Plus className="w-4 h-4" />}
+          size="md"
         >
           {language === 'ta' ? 'விற்பனை பதிவு செய்ய' : 'Record Sale'}
         </Button>
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <Card className="p-4 sm:p-5">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-            {language === 'ta' ? 'மொத்த வருமானம்' : 'Total Revenue'}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <Card className="p-4">
+          <span className="text-xs font-medium text-slate-500">
+            {language === 'ta' ? 'மொத்த வருமானம்' : 'Total revenue'}
           </span>
-          <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+          <p className="text-2xl font-bold text-slate-900 mt-1.5 tabular-nums" suppressHydrationWarning>
             ₹{totalSalesRevenue.toLocaleString('en-IN')}
           </p>
-          <span className="text-[11px] font-semibold text-emerald-600 mt-1 flex items-center gap-1">
+          <span className="text-[11px] font-medium text-[#0E7C5B] mt-1 inline-flex items-center gap-1">
             <ArrowUpRight className="w-3 h-3" />
-            Live Updated
+            Live updated
           </span>
         </Card>
 
-        <Card className="p-4 sm:p-5">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-            {language === 'ta' ? 'விற்ற பொருட்கள்' : 'Items Sold'}
+        <Card className="p-4">
+          <span className="text-xs font-medium text-slate-500">
+            {language === 'ta' ? 'விற்ற பொருட்கள்' : 'Items sold'}
           </span>
-          <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+          <p className="text-2xl font-bold text-slate-900 mt-1.5 tabular-nums">
             {totalItemsSold}
           </p>
           <span className="text-[11px] text-slate-400 mt-1 block">
@@ -109,11 +109,11 @@ export default function SalesPage() {
           </span>
         </Card>
 
-        <Card className="p-4 sm:p-5">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-            {language === 'ta' ? 'பில் எண்ணிக்கை' : 'Total Bills'}
+        <Card className="p-4">
+          <span className="text-xs font-medium text-slate-500">
+            {language === 'ta' ? 'பில் எண்ணிக்கை' : 'Total bills'}
           </span>
-          <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+          <p className="text-2xl font-bold text-slate-900 mt-1.5 tabular-nums">
             {totalOrdersCount}
           </p>
           <span className="text-[11px] text-slate-400 mt-1 block">
@@ -121,11 +121,11 @@ export default function SalesPage() {
           </span>
         </Card>
 
-        <Card className="p-4 sm:p-5">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-            {language === 'ta' ? 'சராசரி பில் தொகை' : 'Avg Ticket'}
+        <Card className="p-4">
+          <span className="text-xs font-medium text-slate-500">
+            {language === 'ta' ? 'சராசரி பில் தொகை' : 'Avg order value'}
           </span>
-          <p className="text-2xl sm:text-3xl font-black text-emerald-700 mt-2">
+          <p className="text-2xl font-bold text-[#0E7C5B] mt-1.5 tabular-nums">
             ₹{avgOrderValue}
           </p>
           <span className="text-[11px] text-slate-400 mt-1 block">
@@ -137,39 +137,39 @@ export default function SalesPage() {
       {/* STOCK VELOCITY SECTION: Fast Moving vs Poor/Slow Moving */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Fast Moving Card */}
-        <Card className="p-5 sm:p-6 bg-gradient-to-br from-emerald-50/50 to-teal-50/30 border-emerald-200/80 space-y-3">
+        <Card className="p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
-                <Flame className="w-4 h-4 text-emerald-600" />
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#0E7C5B] flex items-center justify-center">
+                <Flame className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-slate-900">
-                  {language === 'ta' ? 'அதிக விற்பனையாகும் பொருட்கள்' : 'Fast-Moving Stock (🚀)'}
+                <h3 className="text-sm font-semibold text-slate-900">
+                  {language === 'ta' ? 'அதிக விற்பனையாகும் பொருட்கள்' : 'Fast-Moving Stock'}
                 </h3>
-                <p className="text-xs text-slate-500">Highest sales velocity and volume</p>
+                <p className="text-xs text-slate-400">Highest sales velocity and volume</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-emerald-700 bg-emerald-100/70 px-2.5 py-1 rounded-full border border-emerald-300">
+            <span className="text-[11px] font-medium text-[#0E7C5B] bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/70">
               High Demand
             </span>
           </div>
 
           <div className="space-y-2 pt-1">
             {velocity.fastMoving.map((item, idx) => (
-              <div key={item.product_id} className="p-3 bg-white rounded-2xl border border-emerald-100 flex items-center justify-between text-xs">
+              <div key={item.product_id} className="p-2.5 bg-slate-50/70 rounded-lg border border-slate-100 flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-[10px]">
+                  <span className="w-5 h-5 rounded-md bg-emerald-100 text-[#0E7C5B] font-semibold flex items-center justify-center text-[11px]">
                     {idx + 1}
                   </span>
                   <div>
-                    <p className="font-extrabold text-slate-900">{item.product_name}</p>
-                    <p className="text-[10px] text-slate-400">Stock left: {item.current_quantity} {item.unit}</p>
+                    <p className="font-semibold text-slate-900">{item.product_name}</p>
+                    <p className="text-[11px] text-slate-400">Stock left: {item.current_quantity} {item.unit}</p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <span className="font-black text-emerald-700 text-sm">+{item.units_sold} sold</span>
-                  <p className="text-[10px] text-slate-400">₹{item.total_revenue}</p>
+                <div className="text-right tabular-nums">
+                  <span className="font-semibold text-[#0E7C5B]">+{item.units_sold} sold</span>
+                  <p className="text-[11px] text-slate-400">₹{item.total_revenue}</p>
                 </div>
               </div>
             ))}
@@ -177,39 +177,39 @@ export default function SalesPage() {
         </Card>
 
         {/* Poor / Slow Moving Card */}
-        <Card className="p-5 sm:p-6 bg-gradient-to-br from-amber-50/50 to-orange-50/30 border-amber-200/80 space-y-3">
+        <Card className="p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
-                <TrendingDown className="w-4 h-4 text-amber-600" />
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
+                <TrendingDown className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-slate-900">
-                  {language === 'ta' ? 'மந்தமான விற்பனை / தேங்கிய இருப்பு' : 'Poor / Slow-Moving Stock (🐢)'}
+                <h3 className="text-sm font-semibold text-slate-900">
+                  {language === 'ta' ? 'மந்தமான விற்பனை / தேங்கிய இருப்பு' : 'Slow-Moving Stock'}
                 </h3>
-                <p className="text-xs text-slate-500">Low turnover; capital tied up</p>
+                <p className="text-xs text-slate-400">Low turnover; capital tied up</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-amber-800 bg-amber-100/70 px-2.5 py-1 rounded-full border border-amber-300">
+            <span className="text-[11px] font-medium text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/70">
               Needs Push
             </span>
           </div>
 
           <div className="space-y-2 pt-1">
             {velocity.slowMoving.map((item, idx) => (
-              <div key={item.product_id} className="p-3 bg-white rounded-2xl border border-amber-100 flex items-center justify-between text-xs">
+              <div key={item.product_id} className="p-2.5 bg-slate-50/70 rounded-lg border border-slate-100 flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center text-[10px]">
+                  <span className="w-5 h-5 rounded-md bg-amber-100 text-amber-800 font-semibold flex items-center justify-center text-[11px]">
                     {idx + 1}
                   </span>
                   <div>
-                    <p className="font-extrabold text-slate-900">{item.product_name}</p>
-                    <p className="text-[10px] text-amber-700 font-medium">{item.recommendation_ta}</p>
+                    <p className="font-semibold text-slate-900">{item.product_name}</p>
+                    <p className="text-[11px] text-amber-700">{item.recommendation_ta}</p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <span className="font-extrabold text-slate-700 text-xs">{item.current_quantity} {item.unit} in stock</span>
-                  <p className="text-[10px] text-amber-600 font-bold">0-1 sold</p>
+                <div className="text-right tabular-nums">
+                  <span className="font-semibold text-slate-700">{item.current_quantity} {item.unit} left</span>
+                  <p className="text-[11px] text-amber-600">0-1 sold</p>
                 </div>
               </div>
             ))}
@@ -218,26 +218,26 @@ export default function SalesPage() {
       </div>
 
       {/* Transactions List */}
-      <Card className="p-5 sm:p-6 space-y-4">
+      <Card className="p-5 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900">
+            <h2 className="text-sm font-semibold text-slate-900">
               {language === 'ta' ? 'சமீபத்திய விற்பனை பட்டியல்' : 'Recent Sales Transactions'}
             </h2>
-            <p className="text-xs text-slate-500">Every voice and manual bill</p>
+            <p className="text-xs text-slate-400">Every voice and manual bill</p>
           </div>
-          <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+          <span className="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md tabular-nums">
             {sales.length} transactions
           </span>
         </div>
 
         {sales.length === 0 ? (
           <div className="py-12 text-center text-slate-400">
-            <p className="font-semibold">No sales recorded yet today.</p>
+            <p className="font-medium">No sales recorded yet today.</p>
             <p className="text-xs mt-1">Speak: “5 Coke sale panniten” to make your first sale!</p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="divide-y divide-slate-100">
             {sales.map((sale) => {
               const firstItem = sale.items[0];
               const isVoice = sale.source === 'VOICE';
@@ -245,47 +245,47 @@ export default function SalesPage() {
               return (
                 <div
                   key={sale.id}
-                  className="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all"
+                  className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
-                  <div className="flex items-start sm:items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-base shrink-0">
+                  <div className="flex items-start sm:items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#0E7C5B] flex items-center justify-center font-semibold text-sm shrink-0">
                       ₹
                     </div>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="text-base font-extrabold text-slate-900">
+                        <h4 className="text-sm font-semibold text-slate-900">
                           {firstItem?.product_name || 'Item Sale'}
                         </h4>
                         {isVoice ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">
-                            🎙️ Voice
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200/70">
+                            Voice
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
-                            ✍️ Manual
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/70">
+                            Manual
                           </span>
                         )}
                       </div>
 
-                      <div className="flex items-center gap-3 text-xs text-slate-500 mt-1">
+                      <div className="flex items-center gap-2.5 text-xs text-slate-500 mt-0.5">
                         <span>
-                          Quantity: <strong className="text-slate-800 font-bold">{sale.items_count} {firstItem?.unit || 'units'}</strong>
+                          Qty: <strong className="text-slate-700 font-medium">{sale.items_count} {firstItem?.unit || 'units'}</strong>
                         </span>
                         <span>•</span>
-                        <span className="flex items-center gap-1">
+                        <span className="flex items-center gap-1" suppressHydrationWarning>
                           <Clock className="w-3 h-3 text-slate-400" />
                           {new Date(sale.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                         </span>
                         <span>•</span>
-                        <span className="font-semibold text-slate-700">
+                        <span className="font-medium text-slate-600">
                           {sale.payment_mode}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="text-right sm:text-right pl-14 sm:pl-0">
-                    <span className="text-xl font-black text-slate-900">
+                  <div className="text-right pl-12 sm:pl-0 tabular-nums">
+                    <span className="text-base font-bold text-slate-900">
                       +₹{sale.total_amount}
                     </span>
                     {firstItem && (

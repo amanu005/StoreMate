@@ -10,18 +10,14 @@ export default function VoiceAssistantPage() {
   const { language } = useStoreMate();
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8 animate-in fade-in duration-300">
+    <div className="max-w-4xl mx-auto space-y-5">
       {/* Title & Subtitle */}
-      <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold uppercase tracking-wider">
-          <Sparkles className="w-4 h-4 text-emerald-600" />
-          <span>Hero Feature • AI Voice Engine</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          StoreMate Assistant
+      <div>
+        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          {language === 'ta' ? 'குரல் உதவியாளர்' : 'Voice Assistant'}
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 font-medium">
-          Speak naturally in Tamil or Tanglish. (தமிழ் அல்லது Tanglish-ல் பேசவும்)
+        <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Speak naturally in Tamil or Tanglish (தமிழ் அல்லது Tanglish-ல் பேசவும்)
         </p>
       </div>
 
@@ -29,12 +25,12 @@ export default function VoiceAssistantPage() {
       <VoiceMicHero showChips={true} />
 
       {/* How it works feature grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-        <Card className="p-4 bg-white/70 border border-slate-200/80 space-y-2">
-          <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+        <Card className="p-4 space-y-2">
+          <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
             <Mic className="w-4 h-4" />
           </div>
-          <h4 className="text-sm font-extrabold text-slate-900">
+          <h4 className="text-sm font-semibold text-slate-900">
             1. Speak Naturally
           </h4>
           <p className="text-xs text-slate-500 leading-relaxed">
@@ -42,27 +38,27 @@ export default function VoiceAssistantPage() {
           </p>
         </Card>
 
-        <Card className="p-4 bg-white/70 border border-slate-200/80 space-y-2">
-          <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+        <Card className="p-4 space-y-2">
+          <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
             <ShieldCheck className="w-4 h-4" />
           </div>
-          <h4 className="text-sm font-extrabold text-slate-900">
+          <h4 className="text-sm font-semibold text-slate-900">
             2. Structured Preview
           </h4>
           <p className="text-xs text-slate-500 leading-relaxed">
-            AI interprets and shows a safety card. Database is only modified when you confirm!
+            AI interprets and shows a safety card. Database is only modified when you confirm.
           </p>
         </Card>
 
-        <Card className="p-4 bg-white/70 border border-slate-200/80 space-y-2">
-          <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+        <Card className="p-4 space-y-2">
+          <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#0E7C5B] flex items-center justify-center">
             <Volume2 className="w-4 h-4" />
           </div>
-          <h4 className="text-sm font-extrabold text-slate-900">
-            3. Tamil Voice Feedback
+          <h4 className="text-sm font-semibold text-slate-900">
+            3. Voice Feedback
           </h4>
           <p className="text-xs text-slate-500 leading-relaxed">
-            Sarvam Bulbul gives instant spoken confirmation with updated stock balances.
+            Instant spoken confirmation with updated stock balances after every action.
           </p>
         </Card>
       </div>

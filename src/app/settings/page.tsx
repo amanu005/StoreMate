@@ -67,28 +67,28 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8 animate-in fade-in duration-300">
+    <div className="max-w-4xl mx-auto space-y-5">
       {/* Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          {language === 'ta' ? 'கடை மற்றும் பயனர் அமைப்புகள்' : 'Shop & App Settings'}
+        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          {language === 'ta' ? 'கடை மற்றும் பயனர் அமைப்புகள்' : 'Settings'}
         </h1>
-        <p className="text-sm text-slate-500 font-medium mt-0.5">
-          Manage your business profile, language preferences, and AI configurations
+        <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Manage your shop profile, language preferences, and demo state
         </p>
       </div>
 
       {/* 1. Shop Profile Form */}
-      <Card className="p-6 sm:p-7 space-y-6">
-        <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100">
-          <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+      <Card className="p-5 sm:p-6 space-y-5">
+        <div className="flex items-center gap-2.5 pb-3.5 border-b border-slate-100">
+          <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#0E7C5B] flex items-center justify-center">
             <Store className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-base font-extrabold text-slate-900">
+            <h3 className="text-sm font-semibold text-slate-900">
               Shop & Owner Information
             </h3>
-            <p className="text-xs text-slate-500">Visible on receipts, voice greetings, and summaries</p>
+            <p className="text-xs text-slate-400">Visible on receipts, voice greetings, and summaries</p>
           </div>
         </div>
 
@@ -148,16 +148,16 @@ export default function SettingsPage() {
       </Card>
 
       {/* 2. Language Preference Card */}
-      <Card className="p-6 sm:p-7 space-y-4">
-        <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100">
-          <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+      <Card className="p-5 sm:p-6 space-y-4">
+        <div className="flex items-center gap-2.5 pb-3.5 border-b border-slate-100">
+          <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
             <Globe className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-base font-extrabold text-slate-900">
+            <h3 className="text-sm font-semibold text-slate-900">
               Language & Voice Preference
             </h3>
-            <p className="text-xs text-slate-500">Choose your preferred UI and speech feedback mode</p>
+            <p className="text-xs text-slate-400">Choose your preferred UI and speech feedback mode</p>
           </div>
         </div>
 
@@ -182,15 +182,15 @@ export default function SettingsPage() {
             <button
               key={item.id}
               onClick={() => setLanguage(item.id as any)}
-              className={`p-4 rounded-2xl border text-left transition-all ${
+              className={`p-3.5 rounded-lg border text-left transition-colors ${
                 language === item.id
-                  ? 'bg-emerald-50/70 border-emerald-500 ring-2 ring-emerald-500/20'
-                  : 'bg-white border-slate-200 hover:border-slate-300'
+                  ? 'bg-emerald-50/60 border-[#0E7C5B] ring-1 ring-[#0E7C5B]/20'
+                  : 'bg-white border-slate-200/80 hover:border-slate-300'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <h4 className="text-sm font-bold text-slate-900">{item.title}</h4>
-                {language === item.id && <Check className="w-4 h-4 text-emerald-600" />}
+                <h4 className="text-xs sm:text-sm font-semibold text-slate-900">{item.title}</h4>
+                {language === item.id && <Check className="w-4 h-4 text-[#0E7C5B]" />}
               </div>
               <p className="text-xs text-slate-500 leading-relaxed">{item.desc}</p>
             </button>
@@ -199,30 +199,30 @@ export default function SettingsPage() {
       </Card>
 
       {/* 3. Demo Data Reset & Testing Center */}
-      <Card className="p-6 sm:p-7 space-y-4 border-rose-200/80 bg-rose-50/20">
+      <Card className="p-5 sm:p-6 space-y-4 border-rose-200/80">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold">
+          <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
             <RotateCcw className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-base font-extrabold text-slate-900">
+            <h3 className="text-sm font-semibold text-slate-900">
               Reset Demo Data
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               Restores initial inventory items (Rice, Coke, Maggi, Tata Salt, Oil, Biscuits)
             </p>
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-2">
-          <p className="text-xs text-slate-600 max-w-md">
-            Useful for hackathons and presentations to demonstrate the end-to-end flow repeatedly.
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <p className="text-xs text-slate-500 max-w-md">
+            Useful for testing and demonstrations to restore the clean initial shop state.
           </p>
           <Button
             variant="danger"
             size="md"
             onClick={handleResetData}
-            leftIcon={<RotateCcw className="w-4 h-4" />}
+            leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
           >
             {isResetDone ? 'Reset Complete!' : 'Reset Demo State'}
           </Button>

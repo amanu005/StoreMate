@@ -29,33 +29,33 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-screen flex flex-col items-center justify-center p-4">
+      <div className="w-full max-w-sm space-y-5">
         {/* Branding */}
-        <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-3xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-600/30">
-            <Store className="w-8 h-8" />
+        <div className="text-center space-y-1.5">
+          <div className="w-11 h-11 rounded-xl bg-[#0E7C5B] text-white flex items-center justify-center mx-auto shadow-xs">
+            <Store className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-xl font-bold text-slate-900 tracking-tight">
             StoreMate (ஸ்டோர் மேட்)
           </h1>
-          <p className="text-sm text-slate-600 font-medium">
+          <p className="text-xs text-slate-500">
             “Your shop. Your voice. Your business.”
           </p>
         </div>
 
         {/* Auth Card */}
-        <Card className="p-6 sm:p-8 space-y-5 border-slate-200 shadow-card">
+        <Card className="p-6 space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h2 className="text-lg font-extrabold text-slate-900">
+            <h2 className="text-sm font-semibold text-slate-900">
               {isSignUp ? 'Shop Owner Registration' : 'Shop Owner Login'}
             </h2>
-            <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+            <span className="text-[11px] font-medium text-[#0E7C5B] bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/70">
               {isSignUp ? 'New Owner' : 'Quick Access'}
             </span>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             <Input
               label="Mobile Number (மொபைல் எண்)"
               type="tel"
@@ -68,6 +68,7 @@ export default function AuthPage() {
             <Input
               label="Password (கடவுச்சொல்)"
               type="password"
+              autoComplete={isSignUp ? 'new-password' : 'current-password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -76,18 +77,18 @@ export default function AuthPage() {
             <Button
               type="submit"
               size="lg"
-              className="w-full text-base font-bold shadow-md shadow-emerald-600/20"
+              className="w-full"
               isLoading={isLoading}
-              rightIcon={<ArrowRight className="w-5 h-5" />}
+              rightIcon={<ArrowRight className="w-4 h-4" />}
             >
               {isSignUp ? 'Continue to Onboarding' : 'Open My Kadai'}
             </Button>
           </form>
 
-          <div className="pt-2 text-center border-t border-slate-100">
+          <div className="pt-2.5 text-center border-t border-slate-100">
             <button
               onClick={() => setIsSignUp(!isSignUp)}
-              className="text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors"
+              className="text-xs font-medium text-slate-500 hover:text-[#0E7C5B] transition-colors"
             >
               {isSignUp
                 ? 'Already have an account? Login here'
@@ -97,8 +98,8 @@ export default function AuthPage() {
         </Card>
 
         {/* Safety Note */}
-        <div className="flex items-center justify-center gap-2 text-xs text-slate-500 text-center">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+        <div className="flex items-center justify-center gap-1.5 text-xs text-slate-400 text-center">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#0E7C5B]" />
           <span>Protected with Supabase Auth & Row Level Security</span>
         </div>
       </div>

@@ -36,36 +36,36 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-[85vh] flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-lg space-y-6">
+    <div className="min-h-screen flex flex-col items-center justify-center p-4">
+      <div className="w-full max-w-md space-y-5">
         {/* Progress Bar */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider">
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>Step {step} of 4</span>
-            <span>{Math.round((step / 4) * 100)}% Completed</span>
+            <span className="tabular-nums">{Math.round((step / 4) * 100)}% completed</span>
           </div>
-          <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
             <div
-              className="h-full bg-emerald-600 rounded-full transition-all duration-300"
+              className="h-full bg-[#0E7C5B] rounded-full transition-all duration-300"
               style={{ width: `${(step / 4) * 100}%` }}
             />
           </div>
         </div>
 
         {/* Step Card */}
-        <Card className="p-6 sm:p-8 space-y-6 border-slate-200 shadow-card">
+        <Card className="p-6 space-y-5">
           {/* Step 1: Shop Name */}
           {step === 1 && (
-            <div className="space-y-4 animate-in fade-in">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
-                <Store className="w-6 h-6" />
+            <div className="space-y-4">
+              <div className="w-10 h-10 rounded-lg bg-emerald-50 text-[#0E7C5B] flex items-center justify-center">
+                <Store className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-xl font-extrabold text-slate-900">
-                  What is your shop's name?
+                <h2 className="text-lg font-bold text-slate-900">
+                  What is your shop&apos;s name?
                 </h2>
-                <p className="text-sm text-slate-500 mt-1">
-                  உங்கள் கடையின் பெயர் என்ன? (e.g. Sri Murugan Stores, Raja Maligai)
+                <p className="text-xs text-slate-500 mt-0.5">
+                  உங்கள் கடையின் பெயர் என்ன? (e.g. Sri Murugan Stores)
                 </p>
               </div>
               <Input
@@ -80,16 +80,16 @@ export default function OnboardingPage() {
 
           {/* Step 2: Owner Name */}
           {step === 2 && (
-            <div className="space-y-4 animate-in fade-in">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
-                <User className="w-6 h-6" />
+            <div className="space-y-4">
+              <div className="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <User className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-xl font-extrabold text-slate-900">
+                <h2 className="text-lg font-bold text-slate-900">
                   What is your name?
                 </h2>
-                <p className="text-sm text-slate-500 mt-1">
-                  கடை உரிமையாளர் பெயர் (Used for personal voice greetings)
+                <p className="text-xs text-slate-500 mt-0.5">
+                  கடை உரிமையாளர் பெயர் (Used for voice greetings)
                 </p>
               </div>
               <Input
@@ -104,15 +104,15 @@ export default function OnboardingPage() {
 
           {/* Step 3: Business Type */}
           {step === 3 && (
-            <div className="space-y-4 animate-in fade-in">
-              <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
-                <Building2 className="w-6 h-6" />
+            <div className="space-y-4">
+              <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
+                <Building2 className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-xl font-extrabold text-slate-900">
+                <h2 className="text-lg font-bold text-slate-900">
                   Select your business type
                 </h2>
-                <p className="text-sm text-slate-500 mt-1">
+                <p className="text-xs text-slate-500 mt-0.5">
                   வணிக வகை தேர்வு செய்யவும்
                 </p>
               </div>
@@ -132,26 +132,26 @@ export default function OnboardingPage() {
 
           {/* Step 4: Ready to Start */}
           {step === 4 && (
-            <div className="space-y-4 text-center py-2 animate-in fade-in">
-              <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-md shadow-emerald-500/20">
-                <Sparkles className="w-8 h-8" />
+            <div className="space-y-4 text-center py-2">
+              <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#0E7C5B] flex items-center justify-center mx-auto">
+                <Sparkles className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-2xl font-black text-slate-900">
-                  Everything is set! 🎉
+                <h2 className="text-lg font-bold text-slate-900">
+                  Everything is set
                 </h2>
-                <p className="text-sm text-slate-600 mt-1">
-                  Welcome, <strong className="text-slate-900">{ownerName}</strong>! Your shop <strong className="text-emerald-700">“{shopName}”</strong> is ready with Tamil voice controls.
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                  Welcome, <strong className="text-slate-900">{ownerName}</strong>! Your shop <strong className="text-[#0E7C5B]">“{shopName}”</strong> is ready with Tamil voice controls.
                 </p>
               </div>
-              <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl text-xs text-emerald-800 font-semibold">
-                🎙️ You can immediately try speaking: “5 Coke sale panniten”
+              <div className="p-3 bg-emerald-50/70 border border-emerald-200/80 rounded-lg text-xs text-[#0E7C5B] font-medium">
+                Try speaking: “5 Coke sale panniten”
               </div>
             </div>
           )}
 
           {/* Navigation Controls */}
-          <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+          <div className="flex items-center justify-between pt-3.5 border-t border-slate-100">
             {step > 1 ? (
               <Button
                 variant="outline"
@@ -165,10 +165,9 @@ export default function OnboardingPage() {
 
             <Button
               variant="primary"
-              size="lg"
+              size="md"
               onClick={handleNext}
-              rightIcon={step === 4 ? <CheckCircle2 className="w-5 h-5" /> : <ArrowRight className="w-5 h-5" />}
-              className="font-bold min-h-[50px] px-7"
+              rightIcon={step === 4 ? <CheckCircle2 className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
             >
               {step === 4 ? 'Start using StoreMate' : 'Continue'}
             </Button>

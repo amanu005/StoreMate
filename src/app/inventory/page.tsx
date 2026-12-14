@@ -137,23 +137,22 @@ export default function InventoryPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            {language === 'ta' ? 'சரக்கு இருப்பு விவரம்' : 'Inventory Management'}
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            {language === 'ta' ? 'சரக்கு இருப்பு விவரம்' : 'Inventory'}
           </h1>
-          <p className="text-sm text-slate-500 font-medium mt-0.5">
-            {products.length} {language === 'ta' ? 'பொருட்கள் பதிவு செய்யப்பட்டுள்ளது' : 'products tracked in your shop'}
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            {products.length} {language === 'ta' ? 'பொருட்கள் பதிவு செய்யப்பட்டுள்ளது' : 'products tracked in your catalog'}
           </p>
         </div>
 
         <Button
           onClick={() => setIsAddModalOpen(true)}
-          leftIcon={<Plus className="w-5 h-5" />}
-          size="lg"
-          className="shadow-sm"
+          leftIcon={<Plus className="w-4 h-4" />}
+          size="md"
         >
-          {language === 'ta' ? 'புதிய பொருள் சேர்க்க' : 'Add New Product'}
+          {language === 'ta' ? 'புதிய பொருள் சேர்க்க' : 'Add Product'}
         </Button>
       </div>
 
@@ -164,23 +163,23 @@ export default function InventoryPage() {
             placeholder={language === 'ta' ? 'பொருள் பெயர் அல்லது வகை தேடவும்...' : 'Search products by name or category...'}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            leftIcon={<Search className="w-5 h-5" />}
+            leftIcon={<Search className="w-4 h-4" />}
           />
         </div>
 
         {/* Categories Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all touch-active ${
+              className={`px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                  ? 'bg-[#0E7C5B] text-white'
+                  : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200/80'
               }`}
             >
-              {cat === 'ALL' ? (language === 'ta' ? 'அனைத்தும்' : 'All Items') : cat}
+              {cat === 'ALL' ? (language === 'ta' ? 'அனைத்தும்' : 'All items') : cat}
             </button>
           ))}
         </div>
@@ -220,31 +219,31 @@ export default function InventoryPage() {
             return (
               <Card
                 key={product.id}
-                className={`p-5 flex flex-col justify-between transition-all hover:border-slate-300 ${
+                className={`p-4 sm:p-5 flex flex-col justify-between transition-colors hover:border-slate-300 ${
                   isCritical
-                    ? 'bg-rose-50/30 border-rose-200'
+                    ? 'border-rose-200 bg-rose-50/20'
                     : isLow
-                    ? 'bg-amber-50/30 border-amber-200'
+                    ? 'border-amber-200 bg-amber-50/20'
                     : isExpiringSoon
-                    ? 'bg-amber-50/20 border-amber-200'
+                    ? 'border-amber-200/80'
                     : 'bg-white'
                 }`}
               >
                 <div>
                   {/* Top row: Status Badge & Category */}
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                    <span className="text-[11px] font-medium text-slate-400 truncate">
                       {product.category}
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       {isExpiringSoon && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1">
                           <Clock className="w-3 h-3" />
-                          {daysRemaining}d left
+                          {daysRemaining}d
                         </span>
                       )}
                       {isExpired && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300">
+                        <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">
                           Expired
                         </span>
                       )}
@@ -253,61 +252,61 @@ export default function InventoryPage() {
                   </div>
 
                   {/* Product Names */}
-                  <h3 className="text-lg font-extrabold text-slate-900 leading-snug">
+                  <h3 className="text-base font-semibold text-slate-900 leading-snug">
                     {product.name}
                   </h3>
                   {product.tamil_name && (
-                    <p className="text-xs font-semibold text-emerald-700 mt-0.5">
+                    <p className="text-xs font-medium text-[#0E7C5B] mt-0.5">
                       {product.tamil_name}
                     </p>
                   )}
 
                   {/* Quantity & Unit Box */}
-                  <div className="my-4 p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+                  <div className="my-3.5 p-3 rounded-lg bg-slate-50/80 border border-slate-200/70 flex items-center justify-between">
                     <div>
-                      <span className="text-xs text-slate-500 font-medium">Current Stock</span>
-                      <p className="text-2xl font-black text-slate-900">
+                      <span className="text-[11px] text-slate-500">Current Stock</span>
+                      <p className="text-xl font-bold text-slate-900 tabular-nums">
                         {product.quantity}{' '}
-                        <span className="text-sm font-semibold text-slate-500">
+                        <span className="text-xs font-medium text-slate-500">
                           {product.unit}
                         </span>
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs text-slate-500 font-medium">Min Required</span>
-                      <p className="text-sm font-bold text-slate-700">
+                      <span className="text-[11px] text-slate-500">Min Required</span>
+                      <p className="text-xs font-semibold text-slate-700 tabular-nums mt-0.5">
                         {product.minimum_quantity} {product.unit}
                       </p>
                     </div>
                   </div>
 
                   {/* Prices & Expiry Row */}
-                  <div className="space-y-1 text-xs font-medium text-slate-600 mb-4 px-1">
+                  <div className="space-y-1.5 text-xs text-slate-600 mb-3.5">
                     <div className="flex items-center justify-between">
                       <span>
-                        Selling Price: <strong className="text-slate-900 text-sm font-bold">₹{product.selling_price}</strong>
+                        Selling: <strong className="text-slate-900 font-semibold tabular-nums">₹{product.selling_price}</strong>
                       </span>
-                      <span className="text-slate-400">
+                      <span className="text-slate-400 tabular-nums">
                         Cost: ₹{product.purchase_price}
                       </span>
                     </div>
 
                     {/* Expiry Date row with update button */}
-                    <div className="flex items-center justify-between pt-1 border-t border-slate-100 text-slate-500">
+                    <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 text-slate-500">
                       <span className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5 text-slate-400" />
                         <span>Expiry:</span>
-                        <strong className={isExpiringSoon ? 'text-amber-700 font-bold' : isExpired ? 'text-rose-700 font-bold' : 'text-slate-700'}>
+                        <strong className={isExpiringSoon ? 'text-amber-700 font-semibold' : isExpired ? 'text-rose-700 font-semibold' : 'text-slate-700 font-medium'}>
                           {product.expiry_date || 'Not set'}
                         </strong>
                       </span>
 
                       <button
                         onClick={() => handleOpenExpiryModal(product)}
-                        className="text-[11px] font-bold text-emerald-600 hover:text-emerald-800 hover:underline flex items-center gap-0.5"
+                        className="text-[11px] font-medium text-[#0E7C5B] hover:underline flex items-center gap-1"
                       >
                         <Edit2 className="w-3 h-3" />
-                        <span>Update Expiry</span>
+                        <span>Update</span>
                       </button>
                     </div>
                   </div>
@@ -317,9 +316,9 @@ export default function InventoryPage() {
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                   <button
                     onClick={() => handleOpenHistory(product)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 p-1.5 rounded-lg hover:bg-slate-100 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 px-2 py-1.5 rounded-lg hover:bg-slate-50 transition-colors"
                   >
-                    <History className="w-4 h-4 text-slate-400" />
+                    <History className="w-3.5 h-3.5 text-slate-400" />
                     <span>Audit Log</span>
                   </button>
 
@@ -328,7 +327,6 @@ export default function InventoryPage() {
                     variant={isLow || isCritical ? 'primary' : 'outline'}
                     onClick={() => handleRestockFive(product)}
                     leftIcon={<Plus className="w-3.5 h-3.5" />}
-                    className="text-xs font-bold h-9"
                   >
                     +5 Restock
                   </Button>
@@ -536,7 +534,7 @@ export default function InventoryPage() {
                       </div>
                       <div>
                         <p className="text-xs font-bold text-slate-900">{tx.note || (isStockIn ? 'Stock In' : 'Stock Out')}</p>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-slate-400" suppressHydrationWarning>
                           {new Date(tx.created_at).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })} • {tx.source}
                         </span>
                       </div>
