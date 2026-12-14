@@ -14,14 +14,14 @@ export function Card({
   variant = 'default',
   ...props
 }: CardProps) {
-  const baseStyles = 'rounded-3xl transition-all duration-200';
+  const baseStyles = 'rounded-xl transition-colors duration-150';
 
   const variants = {
-    default: 'bg-white border border-slate-100 shadow-soft hover:shadow-card',
-    flat: 'bg-slate-50 border border-slate-200/60',
-    outline: 'bg-white border-2 border-slate-200',
-    hero: 'bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-float',
-    highlight: 'bg-emerald-50/70 border border-emerald-200',
+    default: 'bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)]',
+    flat: 'bg-slate-50/70 border border-slate-200/70',
+    outline: 'bg-white border border-slate-200',
+    hero: 'bg-[#0B4F3A] text-white border border-emerald-950/20 shadow-sm',
+    highlight: 'bg-emerald-50/70 border border-emerald-200/80',
   };
 
   return (

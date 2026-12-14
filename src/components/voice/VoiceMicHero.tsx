@@ -244,39 +244,35 @@ export function VoiceMicHero({ onSuccessAction, showChips = true }: VoiceMicHero
   return (
     <div className="w-full space-y-5">
       {/* Central Interactive Box */}
-      <div className="relative bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft text-center overflow-hidden">
-        {/* Ambient background blur */}
-        <div className="absolute -right-12 -top-12 w-40 h-40 bg-emerald-50 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -left-12 -bottom-12 w-40 h-40 bg-teal-50 rounded-full blur-3xl pointer-events-none" />
-
+      <div className="relative bg-white rounded-xl p-5 sm:p-6 border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-center overflow-hidden">
         <div className="relative z-10 flex flex-col items-center justify-center space-y-4">
           {/* Subtitle instructions */}
-          <p className="text-sm sm:text-base text-slate-500 font-medium max-w-sm mx-auto">
-            {isTypingMode ? 'Type your command in Tamil or Tanglish:' : '“Speak naturally in Tamil or Tanglish.”'}
+          <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-sm mx-auto">
+            {isTypingMode ? 'Type your command in Tamil or Tanglish:' : 'Speak naturally in Tamil or Tanglish'}
           </p>
 
-          {/* Mode Switcher Pills: [ 🎙️ Speak ]  [ ⌨️ Type Manually ] */}
-          <div className="inline-flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200 text-xs font-bold">
+          {/* Mode Switcher Pills: [ Voice Mode ]  [ Type Manually ] */}
+          <div className="inline-flex items-center bg-slate-100/80 p-0.5 rounded-lg border border-slate-200/70 text-xs">
             <button
               onClick={() => setIsTypingMode(false)}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
                 !isTypingMode
-                  ? 'bg-white text-emerald-800 shadow-xs font-extrabold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-slate-900 shadow-xs font-medium'
+                  : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              <Mic className="w-3.5 h-3.5" />
+              <Mic className="w-3.5 h-3.5 text-[#0E7C5B]" />
               <span>Voice Mode</span>
             </button>
             <button
               onClick={() => setIsTypingMode(true)}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
                 isTypingMode
-                  ? 'bg-white text-emerald-800 shadow-xs font-extrabold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-slate-900 shadow-xs font-medium'
+                  : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              <Keyboard className="w-3.5 h-3.5" />
+              <Keyboard className="w-3.5 h-3.5 text-[#0E7C5B]" />
               <span>Type Manually</span>
             </button>
           </div>
@@ -284,12 +280,12 @@ export function VoiceMicHero({ onSuccessAction, showChips = true }: VoiceMicHero
           {/* VOICE MODE VIEW */}
           {!isTypingMode ? (
             <>
-              {/* Large Central Circular Microphone Button */}
-              <div className="relative flex items-center justify-center my-3">
+              {/* Central Circular Microphone Button */}
+              <div className="relative flex items-center justify-center my-2">
                 {isRecording && (
                   <>
-                    <div className="absolute w-36 h-36 rounded-full bg-emerald-400/20 mic-pulse-1 pointer-events-none" />
-                    <div className="absolute w-44 h-44 rounded-full bg-emerald-500/15 mic-pulse-2 pointer-events-none" />
+                    <div className="absolute w-28 h-28 rounded-full bg-emerald-400/20 mic-pulse-1 pointer-events-none" />
+                    <div className="absolute w-36 h-36 rounded-full bg-emerald-500/15 mic-pulse-2 pointer-events-none" />
                   </>
                 )}
 
@@ -297,39 +293,39 @@ export function VoiceMicHero({ onSuccessAction, showChips = true }: VoiceMicHero
                   onClick={isRecording ? () => handleStopAndProcess() : handleStartRecording}
                   disabled={isProcessing}
                   aria-label={isRecording ? 'Stop Recording' : 'Start Recording'}
-                  className={`relative z-20 w-28 h-28 sm:w-32 sm:h-32 rounded-full flex flex-col items-center justify-center transition-all duration-300 shadow-xl touch-active focus:outline-none focus:ring-4 focus:ring-emerald-400/40 ${
+                  className={`relative z-20 w-24 h-24 rounded-full flex flex-col items-center justify-center transition-all duration-200 shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-600/20 ${
                     isRecording
-                      ? 'bg-rose-500 text-white shadow-rose-500/30 scale-105 animate-pulse'
+                      ? 'bg-rose-600 text-white scale-105 animate-pulse'
                       : isProcessing
-                      ? 'bg-amber-500 text-white shadow-amber-500/30'
-                      : 'bg-gradient-to-tr from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white shadow-emerald-600/30 hover:scale-105'
+                      ? 'bg-amber-500 text-white'
+                      : 'bg-[#0E7C5B] hover:bg-[#0B6348] text-white'
                   }`}
                 >
                   {isProcessing ? (
-                    <RefreshCw className="w-10 h-10 animate-spin" />
+                    <RefreshCw className="w-8 h-8 animate-spin" />
                   ) : isRecording ? (
                     <>
-                      <MicOff className="w-10 h-10" />
-                      <span className="text-[11px] font-bold mt-1 uppercase tracking-wider">Stop</span>
+                      <MicOff className="w-8 h-8" />
+                      <span className="text-[10px] font-semibold mt-1 uppercase tracking-wider">Stop</span>
                     </>
                   ) : (
                     <>
-                      <Mic className="w-11 h-11" />
-                      <span className="text-xs font-bold mt-1 tracking-wide">Tap to speak</span>
+                      <Mic className="w-8 h-8" />
+                      <span className="text-[11px] font-medium mt-1">Tap to speak</span>
                     </>
                   )}
                 </button>
               </div>
 
-              {/* ● Listening... status state */}
+              {/* Listening status state */}
               {isRecording ? (
-                <div className="flex items-center gap-2 text-sm font-extrabold text-rose-600 animate-pulse">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-                  <span>● Listening... (பேசுங்கள்)</span>
+                <div className="flex items-center gap-2 text-xs font-semibold text-rose-600">
+                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+                  <span>Listening... (பேசுங்கள்)</span>
                 </div>
               ) : isProcessing ? (
-                <div className="flex items-center gap-2 text-sm font-extrabold text-amber-600">
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping" />
+                <div className="flex items-center gap-2 text-xs font-semibold text-amber-600">
+                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
                   <span>Processing... (செயலாக்குகிறது)</span>
                 </div>
               ) : null}
@@ -339,33 +335,35 @@ export function VoiceMicHero({ onSuccessAction, showChips = true }: VoiceMicHero
             </>
           ) : (
             /* MANUAL TYPING MODE VIEW */
-            <form onSubmit={handleManualSubmit} className="w-full max-w-md my-2 space-y-3">
-              <div className="relative">
-                <Input
+            <form onSubmit={handleManualSubmit} className="w-full max-w-md my-2 space-y-2">
+              <div className="flex items-center gap-1.5 p-1 bg-white border border-slate-200 rounded-lg focus-within:border-[#0E7C5B] focus-within:ring-2 focus-within:ring-emerald-600/15 transition-colors">
+                <input
+                  type="text"
                   placeholder="e.g. 5 Coke sale panniten, 20 kilo rice..."
                   value={manualInputText}
                   onChange={(e) => setManualInputText(e.target.value)}
                   autoFocus
-                  className="pr-12 h-13 text-base shadow-xs"
+                  className="flex-1 min-w-0 bg-transparent px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={!manualInputText.trim() || isProcessing}
-                  className="absolute right-1.5 top-1.5 bottom-1.5 px-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white rounded-xl flex items-center justify-center transition-all"
+                  aria-label="Submit command"
+                  className="w-9 h-9 shrink-0 bg-[#0E7C5B] hover:bg-[#0B6348] disabled:bg-slate-200 disabled:text-slate-400 text-white rounded-md flex items-center justify-center transition-colors"
                 >
                   <Send className="w-4 h-4" />
                 </button>
               </div>
               <p className="text-[11px] text-slate-400">
-                Tip: Press <kbd className="px-1.5 py-0.5 bg-slate-100 border rounded text-[10px] font-bold text-slate-600">Enter</kbd> to submit
+                Tip: Press <kbd className="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[10px] font-medium text-slate-600">Enter</kbd> to submit
               </p>
             </form>
           )}
 
           {/* Recognized Text Bubble */}
           {recognizedText && (
-            <div className="w-full max-w-md bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 text-center animate-in fade-in">
-              <p className="text-base sm:text-lg font-bold text-slate-900 italic">
+            <div className="w-full max-w-md bg-slate-50 border border-slate-200/80 rounded-lg px-3.5 py-2.5 text-center">
+              <p className="text-sm font-semibold text-slate-800">
                 “{recognizedText}”
               </p>
             </div>
@@ -373,7 +371,7 @@ export function VoiceMicHero({ onSuccessAction, showChips = true }: VoiceMicHero
 
           {/* Error Message */}
           {errorMessage && (
-            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-4 py-2 rounded-2xl">
+            <div className="flex items-center justify-center gap-2 text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200/80 px-3.5 py-2 rounded-lg">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
@@ -381,8 +379,8 @@ export function VoiceMicHero({ onSuccessAction, showChips = true }: VoiceMicHero
 
           {/* Action Success Card */}
           {actionSuccessMessage && (
-            <div className="flex items-center justify-center gap-2 text-sm font-bold text-emerald-900 bg-emerald-100/80 border border-emerald-300 px-5 py-3 rounded-2xl animate-in zoom-in-95">
-              <Check className="w-5 h-5 text-emerald-700 shrink-0" />
+            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-4 py-2.5 rounded-lg">
+              <Check className="w-4 h-4 text-[#0E7C5B] shrink-0" />
               <span>{actionSuccessMessage}</span>
             </div>
           )}
@@ -391,15 +389,15 @@ export function VoiceMicHero({ onSuccessAction, showChips = true }: VoiceMicHero
 
       {/* CLARIFICATION STATE */}
       {intentResult && intentResult.action === 'NEED_CLARIFICATION' && (
-        <div className="bg-amber-50/80 border-2 border-amber-300 rounded-3xl p-5 sm:p-6 text-center space-y-4 animate-in zoom-in-95 max-w-lg mx-auto">
-          <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto font-bold">
-            <HelpCircle className="w-6 h-6" />
+        <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-5 text-center space-y-3.5 max-w-lg mx-auto">
+          <div className="w-9 h-9 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center mx-auto">
+            <HelpCircle className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-lg font-extrabold text-slate-900">
+            <h3 className="text-base font-semibold text-slate-900">
               {intentResult.clarification_prompt_ta || 'எவ்வளவு எண்ணிக்கை?'}
             </h3>
-            <p className="text-xs text-slate-600 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               {intentResult.clarification_prompt_en || 'Please specify the quantity'}
             </p>
           </div>
@@ -409,28 +407,22 @@ export function VoiceMicHero({ onSuccessAction, showChips = true }: VoiceMicHero
               <button
                 key={qty}
                 onClick={() => handleResolveQuantity(qty)}
-                className="px-4 py-2.5 bg-white hover:bg-amber-100 border border-amber-300 rounded-2xl text-sm font-black text-slate-900 shadow-xs active:scale-95 transition-all"
+                className="px-3.5 py-2 bg-white hover:bg-amber-50 border border-amber-200 rounded-lg text-xs font-semibold text-slate-800 transition-colors"
               >
                 {qty} {intentResult.unit || 'bottles'}
               </button>
             ))}
           </div>
 
-          <div className="pt-2 flex items-center justify-center gap-3">
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={handleCancelAction}
-              className="text-slate-600 font-bold"
-            >
+          <div className="pt-1 flex items-center justify-center gap-2.5">
+            <Button size="sm" variant="outline" onClick={handleCancelAction}>
               Cancel
             </Button>
             <Button
               size="sm"
               variant="primary"
               onClick={handleStartRecording}
-              leftIcon={<Mic className="w-4 h-4" />}
-              className="font-bold bg-amber-600 hover:bg-amber-700 text-white"
+              leftIcon={<Mic className="w-3.5 h-3.5" />}
             >
               Speak Quantity
             </Button>
@@ -440,7 +432,7 @@ export function VoiceMicHero({ onSuccessAction, showChips = true }: VoiceMicHero
 
       {/* DIRECT QUERY RESPONSE CARD (Read-only queries without confirmation) */}
       {intentResult && intentResult.is_read_only && (
-        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-md space-y-3 animate-in zoom-in-95 max-w-lg mx-auto text-left">
+        <div className="bg-white border border-slate-200/80 rounded-xl p-5 shadow-xs space-y-3 max-w-lg mx-auto text-left">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
               Instant Answer

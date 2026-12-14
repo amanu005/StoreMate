@@ -38,14 +38,13 @@ export function MobileBottomNav() {
   ];
 
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-lg px-2 pb-safe">
+    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 pb-safe">
       <div className="flex items-center justify-around h-16 relative">
-        {/* Tab 1: Home */}
         <Link
           href={tabs[0].href}
           className={`flex flex-col items-center justify-center flex-1 py-1 transition-colors ${
             pathname === tabs[0].href
-              ? 'text-emerald-600 font-bold'
+              ? 'text-[#0E7C5B] font-semibold'
               : 'text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -55,12 +54,11 @@ export function MobileBottomNav() {
           </span>
         </Link>
 
-        {/* Tab 2: Inventory */}
         <Link
           href={tabs[1].href}
           className={`flex flex-col items-center justify-center flex-1 py-1 transition-colors ${
             pathname === tabs[1].href
-              ? 'text-emerald-600 font-bold'
+              ? 'text-[#0E7C5B] font-semibold'
               : 'text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -70,26 +68,25 @@ export function MobileBottomNav() {
           </span>
         </Link>
 
-        {/* Center Floating Voice Assistant Button */}
-        <div className="flex flex-col items-center justify-center -mt-6 px-1">
+        {/* Center Floating Voice Button */}
+        <div className="flex flex-col items-center justify-center -mt-5 px-1">
           <button
             onClick={() => setVoiceModalOpen(true)}
             aria-label="Voice Assistant"
-            className="w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-emerald-600/30 touch-active border-4 border-slate-50 focus:outline-none"
+            className="w-12 h-12 rounded-full bg-[#0E7C5B] hover:bg-[#0B6348] text-white flex items-center justify-center shadow-md border-4 border-[#F8FAFB] focus:outline-none transition-colors"
           >
-            <Mic className="w-7 h-7" />
+            <Mic className="w-5 h-5" />
           </button>
-          <span className="text-[10px] font-extrabold text-emerald-700 mt-0.5">
+          <span className="text-[10px] font-semibold text-[#0E7C5B] mt-0.5">
             Voice
           </span>
         </div>
 
-        {/* Tab 3: Sales */}
         <Link
           href={tabs[2].href}
           className={`flex flex-col items-center justify-center flex-1 py-1 transition-colors ${
             pathname === tabs[2].href
-              ? 'text-emerald-600 font-bold'
+              ? 'text-[#0E7C5B] font-semibold'
               : 'text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -99,12 +96,11 @@ export function MobileBottomNav() {
           </span>
         </Link>
 
-        {/* Tab 4: Summary */}
         <Link
           href={tabs[3].href}
           className={`flex flex-col items-center justify-center flex-1 py-1 transition-colors ${
             pathname === tabs[3].href
-              ? 'text-emerald-600 font-bold'
+              ? 'text-[#0E7C5B] font-semibold'
               : 'text-slate-500 hover:text-slate-800'
           }`}
         >

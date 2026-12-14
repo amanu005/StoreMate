@@ -45,14 +45,14 @@ export default function NotificationsPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 animate-in fade-in duration-300">
+    <div className="max-w-4xl mx-auto space-y-5">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            {language === 'ta' ? 'அறிவிப்புகள் மையம்' : 'Notification Center'}
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            {language === 'ta' ? 'செயல் பட்டியல் & அறிவிப்புகள்' : 'Action Queue & Alerts'}
           </h1>
-          <p className="text-sm text-slate-500 font-medium mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
             {notifications.filter((n) => !n.is_read).length} unread alerts requiring attention
           </p>
         </div>
@@ -61,40 +61,40 @@ export default function NotificationsPage() {
           variant="outline"
           size="md"
           onClick={markAllNotificationsAsRead}
-          leftIcon={<CheckCheck className="w-4 h-4 text-emerald-600" />}
+          leftIcon={<CheckCheck className="w-4 h-4 text-[#0E7C5B]" />}
         >
-          {language === 'ta' ? 'அனைத்தும் படித்ததாகக் குறிக்கவும்' : 'Mark All as Read'}
+          {language === 'ta' ? 'அனைத்தும் படித்ததாகக் குறிக்கவும்' : 'Mark all read'}
         </Button>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5">
         <button
           onClick={() => setActiveFilter('ALL')}
-          className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
             activeFilter === 'ALL'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-[#0E7C5B] text-white'
+              : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200/80'
           }`}
         >
           All ({notifications.length})
         </button>
         <button
           onClick={() => setActiveFilter('UNREAD')}
-          className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
             activeFilter === 'UNREAD'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-[#0E7C5B] text-white'
+              : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200/80'
           }`}
         >
           Unread ({notifications.filter((n) => !n.is_read).length})
         </button>
         <button
           onClick={() => setActiveFilter('LOW_STOCK')}
-          className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
             activeFilter === 'LOW_STOCK'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-[#0E7C5B] text-white'
+              : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200/80'
           }`}
         >
           Low Stock ({notifications.filter((n) => n.type === 'LOW_STOCK' || n.type === 'CRITICAL_STOCK').length})
@@ -103,15 +103,15 @@ export default function NotificationsPage() {
 
       {/* Notifications List */}
       {filteredNotifications.length === 0 ? (
-        <Card className="p-12 text-center text-slate-400 space-y-3">
-          <div className="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-slate-500">
-            <Bell className="w-7 h-7" />
+        <Card className="p-10 text-center text-slate-400 space-y-2.5">
+          <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center mx-auto text-slate-500">
+            <Bell className="w-5 h-5" />
           </div>
-          <p className="text-base font-bold text-slate-700">No notifications in this filter</p>
+          <p className="text-sm font-semibold text-slate-700">No notifications in this filter</p>
           <p className="text-xs text-slate-400">All alerts have been reviewed or resolved.</p>
         </Card>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {filteredNotifications.map((notif) => {
             const isLowStock = notif.type === 'LOW_STOCK' || notif.type === 'CRITICAL_STOCK';
             const isCritical = notif.type === 'CRITICAL_STOCK';
@@ -120,60 +120,62 @@ export default function NotificationsPage() {
             return (
               <Card
                 key={notif.id}
-                className={`p-4 sm:p-5 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                  !notif.is_read ? 'border-l-4 border-l-emerald-500 bg-white' : 'bg-slate-50/70 border-slate-200/60'
+                className={`p-4 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                  !notif.is_read ? 'border-l-4 border-l-[#0E7C5B] bg-white' : 'bg-slate-50/70 border-slate-200/70'
                 }`}
               >
-                <div className="flex items-start gap-3.5">
+                <div className="flex items-start gap-3">
                   <div
-                    className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 mt-0.5 ${
+                    className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
                       isCritical
-                        ? 'bg-rose-100 text-rose-700'
+                        ? 'bg-rose-50 text-rose-600 border border-rose-200/70'
                         : isLowStock
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-indigo-100 text-indigo-700'
+                        ? 'bg-amber-50 text-amber-700 border border-amber-200/70'
+                        : 'bg-indigo-50 text-indigo-600 border border-indigo-200/70'
                     }`}
                   >
-                    {isLowStock ? <AlertTriangle className="w-5 h-5" /> : <TrendingUp className="w-5 h-5" />}
+                    {isLowStock ? <AlertTriangle className="w-4 h-4" /> : <TrendingUp className="w-4 h-4" />}
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="text-base font-extrabold text-slate-900 leading-snug">
+                      <h4 className="text-sm font-semibold text-slate-900 leading-snug">
                         {notif.title}
                       </h4>
                       {!notif.is_read && (
-                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0E7C5B]" />
                       )}
                     </div>
 
-                    <p className="text-sm text-slate-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {notif.message}
                     </p>
 
                     {language === 'ta' && notif.tamil_message && (
-                      <p className="text-xs font-semibold text-emerald-800 bg-emerald-50/70 px-2 py-1 rounded-lg">
+                      <p className="text-xs font-medium text-[#0E7C5B] bg-emerald-50/70 px-2.5 py-1 rounded-md">
                         {notif.tamil_message}
                       </p>
                     )}
 
-                    <div className="flex items-center gap-2 text-xs text-slate-400 pt-1">
+                    <div className="flex items-center gap-1.5 text-[11px] text-slate-400 pt-0.5">
                       <Clock className="w-3 h-3" />
-                      <span>{new Date(notif.created_at).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })}</span>
+                      <span suppressHydrationWarning>
+                        {new Date(notif.created_at).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })}
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 {/* Right action controls */}
-                <div className="flex items-center gap-2 sm:self-center shrink-0 pl-13 sm:pl-0">
+                <div className="flex items-center gap-2 sm:self-center shrink-0 pl-12 sm:pl-0">
                   {isLowStock && notif.product_id && (
                     <Button
                       size="sm"
                       variant={isRestocked ? 'secondary' : 'primary'}
                       disabled={isRestocked}
                       onClick={() => handleRestockFromNotif(notif.id, notif.product_id)}
-                      leftIcon={isRestocked ? <Check className="w-4 h-4 text-emerald-600" /> : <Plus className="w-4 h-4" />}
-                      className="text-xs font-bold whitespace-nowrap"
+                      leftIcon={isRestocked ? <Check className="w-3.5 h-3.5 text-[#0E7C5B]" /> : <Plus className="w-3.5 h-3.5" />}
+                      className="whitespace-nowrap"
                     >
                       {isRestocked ? 'Restocked (+10)' : '+10 Restock'}
                     </Button>
@@ -182,8 +184,9 @@ export default function NotificationsPage() {
                   {!notif.is_read && (
                     <button
                       onClick={() => markNotificationAsRead(notif.id)}
-                      className="p-2 text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-100 transition-colors"
+                      className="w-8 h-8 flex items-center justify-center bg-white border border-slate-200/80 text-slate-500 hover:text-[#0E7C5B] hover:border-emerald-300 hover:bg-emerald-50/60 rounded-lg transition-colors"
                       title="Mark as read"
+                      aria-label="Mark as read"
                     >
                       <Check className="w-4 h-4" />
                     </button>
@@ -191,8 +194,9 @@ export default function NotificationsPage() {
 
                   <button
                     onClick={() => clearNotification(notif.id)}
-                    className="p-2 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-rose-50 transition-colors"
+                    className="w-8 h-8 flex items-center justify-center bg-white border border-slate-200/80 text-slate-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 rounded-lg transition-colors"
                     title="Delete notification"
+                    aria-label="Delete notification"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

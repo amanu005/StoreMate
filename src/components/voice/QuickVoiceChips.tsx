@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Sparkles, Flame, TrendingDown, Calendar } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 interface QuickVoiceChipsProps {
   onSelectPrompt: (promptText: string) => void;
@@ -37,19 +37,19 @@ const SAMPLE_PROMPTS = [
     text: 'Fast moving stock எது?',
     tamil: 'அதிக விற்பனை பொருட்கள்',
     action: 'FAST_MOVING_REPORT',
-    tag: '🚀 Fast Moving',
+    tag: 'Fast Moving',
   },
   {
     text: 'Poor selling stock எது?',
     tamil: 'தேங்கிய மந்தமான இருப்பு',
     action: 'SLOW_MOVING_REPORT',
-    tag: '🐢 Slow Moving',
+    tag: 'Slow Moving',
   },
   {
     text: 'Expiry date என்ன?',
     tamil: 'காலாவதியாகும் பொருட்கள்',
     action: 'EXPIRY_REPORT',
-    tag: '📅 Expiry Alert',
+    tag: 'Expiry',
   },
   {
     text: 'எந்த stock குறைவா இருக்கு?',
@@ -62,20 +62,20 @@ const SAMPLE_PROMPTS = [
 export function QuickVoiceChips({ onSelectPrompt }: QuickVoiceChipsProps) {
   return (
     <div className="space-y-2.5 max-w-2xl mx-auto">
-      <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs font-bold text-slate-500 uppercase tracking-wider">
-        <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-        <span>Try natural voice or typed commands (தொட்டு பேசவும் / தட்டச்சு செய்க):</span>
+      <div className="flex items-center justify-center sm:justify-start gap-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+        <Sparkles className="w-3.5 h-3.5 text-[#0E7C5B]" />
+        <span>Try natural voice or typed commands:</span>
       </div>
-      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
         {SAMPLE_PROMPTS.map((item, idx) => (
           <button
             key={idx}
             onClick={() => onSelectPrompt(item.text)}
-            className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-emerald-50/90 border border-slate-200 hover:border-emerald-300 text-xs sm:text-sm font-medium text-slate-700 hover:text-emerald-950 transition-all duration-150 shadow-xs active:scale-95 text-left"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50/70 border border-slate-200/80 hover:border-emerald-300 text-xs font-medium text-slate-700 hover:text-slate-900 transition-colors text-left"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-500/70 group-hover:bg-emerald-600 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
             <span>“{item.text}”</span>
-            <span className="text-[10px] font-bold text-slate-400 group-hover:text-emerald-700 bg-slate-100 group-hover:bg-emerald-100 px-1.5 py-0.5 rounded-md">
+            <span className="text-[10px] font-medium text-slate-500 bg-slate-100 group-hover:bg-emerald-100/80 group-hover:text-[#0E7C5B] px-1.5 py-0.5 rounded">
               {item.tag}
             </span>
           </button>

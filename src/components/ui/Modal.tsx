@@ -42,27 +42,28 @@ export function Modal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-150">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] transition-opacity"
         onClick={onClose}
       />
 
       {/* Content */}
       <div
-        className={`relative w-full ${maxWidths[maxWidth]} bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl p-6 sm:p-7 max-h-[90vh] overflow-y-auto z-10 animate-in slide-in-from-bottom-6 sm:zoom-in-95 duration-200`}
+        className={`relative w-full ${maxWidths[maxWidth]} bg-white rounded-t-2xl sm:rounded-xl border border-slate-200/80 shadow-xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto z-10`}
       >
-        <div className="flex items-start justify-between pb-4 mb-4 border-b border-slate-100">
+        <div className="flex items-start justify-between pb-3.5 mb-4 border-b border-slate-100">
           <div>
-            {title && <h3 className="text-xl font-bold text-slate-900">{title}</h3>}
-            {subtitle && <p className="text-sm text-slate-500 mt-0.5">{subtitle}</p>}
+            {title && <h3 className="text-base font-semibold text-slate-900">{title}</h3>}
+            {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
           </div>
           <button
             onClick={onClose}
-            className="p-2 -mr-2 -mt-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
+            className="p-1.5 -mr-1.5 -mt-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors"
+            aria-label="Close"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
